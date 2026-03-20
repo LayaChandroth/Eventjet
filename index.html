@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventJet - Book Events</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand" onclick="navigateTo('home')">
+      <span class="material-symbols-outlined">celebration</span>
+      EventJet
+    </div>
+    <div class="nav-search">
+      <span class="material-symbols-outlined">search</span>
+      <input type="text" placeholder="Search events, movies, sports...">
+    </div>
+    <div class="nav-right">
+      <div class="nav-location">
+        <span class="material-symbols-outlined">location_on</span>
+        Delhi-NCR
+      </div>
+      <button class="btn btn-outline" onclick="navigateTo('organizer-dashboard')">Create Event</button>
+      <div class="nav-profile" onclick="navigateTo('user-dashboard')">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="app-container">
+    <!-- Home Page -->
+    <section id="page-home" class="page active">
+      <!-- Hero Carousel -->
+      <div class="hero-carousel">
+        <div class="carousel-slide active" style="background-image: linear-gradient(to top, var(--bg-dark), transparent), url('https://images.unsplash.com/photo-1540039155732-d68a21d1d86f?auto=format&fit=crop&q=80&w=1600&h=600')">
+          <div class="carousel-content">
+             <span class="badge">Trending Now</span>
+             <h1>Sunburn Goa 2026</h1>
+             <p>Experience the ultimate EDM festival on the beaches of Vagator. Featuring top international DJs and artists.</p>
+             <button class="btn btn-primary" onclick="navigateTo('details', {eventId: 1})">Book Tickets</button>
+          </div>
+        </div>
+        <div class="carousel-indicators">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Categories -->
+        <div class="categories-section">
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">music_note</span> Music</div>
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">computer</span> Tech</div>
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">sports_soccer</span> Sports</div>
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">school</span> College</div>
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">palette</span> Workshops</div>
+          <div class="category-pill" onclick="navigateTo('listing')"><span class="material-symbols-outlined">theater_comedy</span> Comedy</div>
+        </div>
+
+        <!-- Trending Events (Horizontal Scroll) -->
+        <div class="section-header">
+          <h2>Trending Events</h2>
+          <a href="#" onclick="navigateTo('listing'); return false;" class="view-all">See All <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <div class="horizontal-scroll" id="trending-events">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Upcoming Events (Grid) -->
+        <div class="section-header" style="margin-top: 3rem;">
+          <h2>Upcoming Events</h2>
+          <a href="#" onclick="navigateTo('listing'); return false;" class="view-all">See All <span class="material-symbols-outlined">arrow_forward</span></a>
+        </div>
+        <div class="event-grid" id="upcoming-events">
+           <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Listing Page -->
+    <section id="page-listing" class="page">
+      <div class="container listing-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters-sidebar">
+          <h3><span class="material-symbols-outlined">filter_list</span> Filters</h3>
+          <div class="filter-group">
+            <h4>Category</h4>
+            <label><input type="checkbox" checked> All</label>
+            <label><input type="checkbox"> Music</label>
+            <label><input type="checkbox"> Tech</label>
+            <label><input type="checkbox"> Sports</label>
+            <label><input type="checkbox"> Comedy</label>
+          </div>
+          <div class="filter-group">
+            <h4>Price Range</h4>
+            <label><input type="radio" name="price" checked> Any</label>
+            <label><input type="radio" name="price"> Free</label>
+            <label><input type="radio" name="price"> Under ₹1000</label>
+            <label><input type="radio" name="price"> ₹1000 - ₹3000</label>
+          </div>
+          <div class="filter-group">
+            <h4>Date</h4>
+            <label><input type="radio" name="date" checked> Any Date</label>
+            <label><input type="radio" name="date"> Today</label>
+            <label><input type="radio" name="date"> This Weekend</label>
+          </div>
+          <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;">Apply Filters</button>
+        </aside>
+
+        <!-- Events Grid -->
+        <div class="listing-main">
+          <div class="listing-header">
+            <h2>Explore Events</h2>
+            <div class="sort-by">
+              Sort by: 
+              <select>
+                <option>Relevance</option>
+                <option>Date</option>
+                <option>Price (Low to High)</option>
+              </select>
+            </div>
+          </div>
+          <div class="event-grid" id="listing-grid">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Event Details Page -->
+    <section id="page-details" class="page">
+      <div id="details-content">
+        <!-- Injected via JS -->
+      </div>
+    </section>
+
+    <!-- Booking Page -->
+    <section id="page-booking" class="page">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-main" id="booking-form-area">
+             <!-- Injected via JS -->
+          </div>
+          <div class="booking-sidebar" id="booking-summary-area">
+             <!-- Injected via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Dashboard -->
+    <section id="page-user-dashboard" class="page">
+      <div class="container user-dashboard-layout">
+        <!-- Profile Sidebar -->
+        <aside class="dashboard-sidebar">
+          <div class="profile-card">
+            <div class="profile-avatar">
+              <span class="material-symbols-outlined" style="font-size: 3rem;">person</span>
+            </div>
+            <h3>John Doe</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1rem;">john@example.com</p>
+            <button class="btn btn-outline" style="width: 100%;">Edit Profile</button>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="dashboard-main">
+          <!-- Dashboard Tabs -->
+          <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchUserTab('bookings')">My Bookings</button>
+            <button class="tab-btn" onclick="switchUserTab('saved')">Saved Events</button>
+          </div>
+
+          <!-- Tab Content: Bookings -->
+          <div id="tab-bookings" class="tab-content active">
+             <div class="booking-list">
+                <!-- Example Booking Ticket -->
+                <div class="ticket-card">
+                  <div class="ticket-info">
+                    <span class="badge" style="background-color: var(--bg-hover); color: var(--text-primary);">Confirmed</span>
+                    <h3>Sunburn Goa 2026</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 12px;">Dec 27 - 29 • 4:00 PM</p>
+                    <p>Booking ID: #EVJ892341</p>
+                    <p>Tickets: 2x General Admission</p>
+                  </div>
+                  <div class="ticket-qr">
+                     <!-- QR Placeholder -->
+                     <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=EVJ892341&bgcolor=1e293b&color=ec4899" alt="QR Code" style="width: 100px; height: 100px; border-radius: 8px;">
+                     <p style="font-size: 0.8rem; margin-top: 8px; color: var(--text-secondary); text-align: center;">Scan at gate</p>
+                  </div>
+                </div>
+             </div>
+          </div>
+
+          <!-- Tab Content: Saved -->
+          <div id="tab-saved" class="tab-content">
+             <div class="event-grid" id="saved-events-grid">
+               <!-- Injected via JS -->
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organizer Dashboard -->
+    <section id="page-organizer-dashboard" class="page">
+      <div class="container user-dashboard-layout">
+        <aside class="dashboard-sidebar">
+           <div class="profile-card">
+             <div class="profile-avatar" style="background-color: var(--accent);">
+               <span class="material-symbols-outlined" style="font-size: 3rem; color: white;">corporate_fare</span>
+             </div>
+             <h3>EventJet Partners</h3>
+             <p style="color: var(--text-secondary); margin-bottom: 1rem;">Organizer Account</p>
+           </div>
+           <nav class="org-nav">
+             <a href="#" class="org-nav-link active" onclick="switchOrgTab('events', event); return false;"><span class="material-symbols-outlined">event</span> My Events</a>
+             <a href="#" class="org-nav-link" onclick="switchOrgTab('create', event); return false;"><span class="material-symbols-outlined">add_circle</span> Create Event</a>
+             <a href="#" class="org-nav-link" onclick="return false;"><span class="material-symbols-outlined">analytics</span> Analytics</a>
+           </nav>
+        </aside>
+
+        <div class="dashboard-main">
+          <!-- Org Tab: Events List -->
+          <div id="org-tab-events" class="tab-content active">
+            <div class="booking-section">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2>Manage Events</h2>
+                <button class="btn btn-primary" onclick="document.querySelectorAll('.org-nav-link')[1].click()">Create New</button>
+              </div>
+              <div class="events-table-wrapper">
+                <table class="events-table">
+                  <thead>
+                    <tr>
+                      <th>Event Name</th>
+                      <th>Date</th>
+                      <th>Tickets Sold</th>
+                      <th>Revenue</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sunburn Goa 2026</td>
+                      <td>Dec 27, 2026</td>
+                      <td>1,420 / 5,000</td>
+                      <td>₹35.5L</td>
+                      <td>
+                        <button class="action-btn edit"><span class="material-symbols-outlined">edit</span></button>
+                        <button class="action-btn delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td>Tech Innovators Summit</td>
+                      <td>Apr 15, 2026</td>
+                      <td>800 / 1,000</td>
+                      <td>₹9.6L</td>
+                      <td>
+                        <button class="action-btn edit"><span class="material-symbols-outlined">edit</span></button>
+                        <button class="action-btn delete"><span class="material-symbols-outlined">delete</span></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Org Tab: Create Event -->
+          <div id="org-tab-create" class="tab-content">
+            <div class="booking-section">
+              <h2>Create New Event</h2>
+              <form onsubmit="event.preventDefault(); alert('Event Created Successfully!'); document.querySelectorAll('.org-nav-link')[0].click();">
+                <div class="input-group">
+                  <label>Event Title</label>
+                  <input type="text" class="input-field" required placeholder="e.g., Summer Music Fest">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="input-group">
+                    <label>Date</label>
+                    <input type="date" class="input-field" required>
+                  </div>
+                  <div class="input-group">
+                    <label>Time</label>
+                    <input type="time" class="input-field" required>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label>Location / Venue</label>
+                  <input type="text" class="input-field" required placeholder="e.g., Central Park">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                  <div class="input-group">
+                    <label>Ticket Price (₹)</label>
+                    <input type="number" class="input-field" required placeholder="0 for Free">
+                  </div>
+                  <div class="input-group">
+                    <label>Category</label>
+                    <select class="input-field" required>
+                      <option>Music</option>
+                      <option>Tech</option>
+                      <option>Sports</option>
+                      <option>Comedy</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label>Event Image URL</label>
+                  <input type="url" class="input-field" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="input-group">
+                  <label>Description</label>
+                  <textarea class="input-field" rows="4" placeholder="Event details..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Publish Event</button>
+                <button type="button" class="btn btn-outline" style="margin-left: 10px;" onclick="document.querySelectorAll('.org-nav-link')[0].click()">Cancel</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+       <div class="footer-col">
+          <h3>EventJet</h3>
+          <p>Your one-stop destination for events, shows, and sports.</p>
+       </div>
+       <div class="footer-col">
+          <h3>Links</h3>
+          <a href="#" onclick="navigateTo('home'); return false;">Home</a>
+          <a href="#" onclick="navigateTo('listing'); return false;">Events</a>
+          <a href="#">Offers</a>
+       </div>
+       <div class="footer-col">
+          <h3>Contact</h3>
+          <a href="#">Support</a>
+          <a href="#">FAQ</a>
+       </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 EventJet. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
